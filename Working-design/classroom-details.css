@@ -1,0 +1,354 @@
+/* =========================================================
+   DSSC Reserve - Classroom Details
+   Modern light theme (matches Equipment Details)
+   ========================================================= */
+
+.root-pane {
+    -fx-background-color: #f3f6fb;
+    -fx-font-family: "Segoe UI", "DejaVu Sans", "System";
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+    -fx-background-color: #122b47;
+}
+
+.brand {
+    -fx-padding: 33 36 0 36;
+}
+
+.logo-box {
+    -fx-background-color: #1a73ff;
+    -fx-background-radius: 12;
+    -fx-min-width: 60;
+    -fx-min-height: 60;
+    -fx-pref-width: 60;
+    -fx-pref-height: 60;
+}
+
+.logo-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.brand-sub {
+    -fx-text-fill: #a9b8cc;
+    -fx-font-size: 18px;
+}
+
+.nav-list {
+    -fx-padding: 0 18 0 18;
+}
+
+.nav-item {
+    -fx-pref-height: 60;
+    -fx-min-height: 60;
+    -fx-padding: 0 0 0 27;
+    -fx-background-radius: 14;
+    -fx-cursor: hand;
+}
+
+.nav-item:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-item.active {
+    -fx-background-color: #1b3a66;
+    -fx-border-color: transparent transparent transparent #1a73ff;
+    -fx-border-width: 0 0 0 5;
+    -fx-border-radius: 14;
+    -fx-padding: 0 0 0 22;
+}
+
+.nav-icon {
+    -fx-background-color: #a9b8cc;
+    -fx-background-radius: 6;
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+    -fx-pref-width: 24;
+    -fx-pref-height: 24;
+    -fx-max-width: 24;
+    -fx-max-height: 24;
+}
+
+.nav-item.active .nav-icon {
+    -fx-background-color: #1a73ff;
+}
+
+.nav-text {
+    -fx-text-fill: #c3cfdf;
+    -fx-font-size: 21px;
+}
+
+.nav-item.active .nav-text {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.logout {
+    -fx-text-fill: #a9b8cc;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 45 45;
+    -fx-cursor: hand;
+}
+
+.logout:hover {
+    -fx-text-fill: white;
+}
+
+/* ---------------- HEADER ---------------- */
+.header {
+    -fx-background-color: white;
+    -fx-padding: 0 45 0 45;
+}
+
+.page-title {
+    -fx-text-fill: #122b47;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.user-pill {
+    -fx-background-color: #eef3fa;
+    -fx-background-radius: 30;
+    -fx-padding: 6 30 6 5;
+}
+
+.avatar {
+    -fx-background-color: #1e3a5f;
+    -fx-background-radius: 50;
+    -fx-min-width: 46;
+    -fx-min-height: 46;
+    -fx-pref-width: 46;
+    -fx-pref-height: 46;
+}
+
+.avatar-letter {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.user-name {
+    -fx-text-fill: #122b47;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* ---------------- CONTENT / CARD ---------------- */
+.content {
+    -fx-padding: 29 45 69 45;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 24;
+    -fx-padding: 45;
+    -fx-effect: dropshadow(gaussian, rgba(20, 40, 80, 0.14), 24, 0.05, 0, 6);
+}
+
+/* ---------------- BUTTONS ---------------- */
+.primary-btn {
+    -fx-background-color: #1a73ff;
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #0f62e6;
+}
+
+.primary-btn:pressed {
+    -fx-background-color: #0b52c4;
+}
+
+.primary-btn:disabled {
+    -fx-background-color: #b9c8de;
+    -fx-opacity: 1;
+}
+
+.outline-btn {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #1a73ff;
+    -fx-border-width: 2;
+    -fx-border-radius: 14;
+    -fx-text-fill: #1a73ff;
+    -fx-font-size: 21px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.outline-btn:hover {
+    -fx-background-color: #eaf2ff;
+}
+
+.back-btn {
+    -fx-pref-width: 137;
+    -fx-pref-height: 53;
+    -fx-font-size: 20px;
+}
+
+/* ---------------- HERO IMAGE (classroom illustration) ---------------- */
+.hero {
+    -fx-background-radius: 24;
+}
+
+.hero-wall {
+    -fx-background-color: #dbe3ee;
+    -fx-background-radius: 24 24 0 0;
+}
+
+.hero-floor {
+    -fx-background-color: #bccbdc;
+    -fx-background-radius: 0 0 24 24;
+}
+
+.board {
+    -fx-background-color: #1e3a5f;
+    -fx-background-radius: 12;
+    -fx-padding: 34 34 34 34;
+}
+
+.board-line {
+    -fx-background-color: #a9b8cc;
+    -fx-background-radius: 4;
+}
+
+.desk {
+    -fx-background-color: #64809f;
+    -fx-background-radius: 8;
+    -fx-min-width: 76;
+    -fx-min-height: 31;
+    -fx-pref-width: 76;
+    -fx-pref-height: 31;
+}
+
+/* ---------------- THUMBNAILS ---------------- */
+.gallery-label {
+    -fx-text-fill: #5c7596;
+    -fx-font-size: 17px;
+}
+
+.thumb {
+    -fx-background-radius: 12;
+    -fx-border-color: transparent;
+    -fx-border-width: 2;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+}
+
+.thumb:hover {
+    -fx-border-color: #9db8e0;
+}
+
+.thumb.selected {
+    -fx-border-color: #1a73ff;
+}
+
+.thumb-wall {
+    -fx-background-color: #dbe3ee;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.thumb.alt .thumb-wall {
+    -fx-background-color: #e1ebf6;
+}
+
+.thumb-floor {
+    -fx-background-color: #bccbdc;
+    -fx-background-radius: 0 0 10 10;
+}
+
+.thumb-board {
+    -fx-background-color: #1e3a5f;
+    -fx-background-radius: 6;
+}
+
+.desk-sm {
+    -fx-background-color: #64809f;
+    -fx-background-radius: 4;
+    -fx-min-width: 24;
+    -fx-min-height: 9;
+    -fx-pref-width: 24;
+    -fx-pref-height: 9;
+}
+
+/* ---------------- DETAILS ---------------- */
+.room-title {
+    -fx-text-fill: #122b47;
+    -fx-font-size: 46px;
+    -fx-font-weight: bold;
+}
+
+.room-meta {
+    -fx-text-fill: #5c7596;
+    -fx-font-size: 19px;
+}
+
+.badge {
+    -fx-background-radius: 18;
+    -fx-padding: 7 20 7 20;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.badge.available {
+    -fx-background-color: #d9f5e3;
+    -fx-text-fill: #14833b;
+}
+
+.badge.unavailable {
+    -fx-background-color: #fde2e2;
+    -fx-text-fill: #b42318;
+}
+
+.section-title {
+    -fx-text-fill: #122b47;
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+}
+
+.description {
+    -fx-text-fill: #5c7596;
+    -fx-font-size: 21px;
+    -fx-line-spacing: 6;
+}
+
+.stat-box {
+    -fx-background-color: #f3f6fb;
+    -fx-background-radius: 20;
+    -fx-padding: 22 27 22 27;
+    -fx-spacing: 6;
+}
+
+.stat-label {
+    -fx-text-fill: #5c7596;
+    -fx-font-size: 20px;
+}
+
+.stat-value {
+    -fx-text-fill: #122b47;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
+.chip {
+    -fx-background-color: #e8f0fa;
+    -fx-background-radius: 20;
+    -fx-text-fill: #1e3a5f;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 22 9 22;
+}
