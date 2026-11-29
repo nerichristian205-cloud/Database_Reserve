@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" prefHeight="1080.0" prefWidth="1920.0" styleClass="root-pane"
+            stylesheets="@my-reservations.css" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1">
+
+    <!-- ================= SIDEBAR ================= -->
+    <left>
+        <VBox prefWidth="330.0" styleClass="sidebar">
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="18.0" styleClass="brand">
+                    <children>
+                        <StackPane styleClass="logo-box">
+                            <children>
+                                <Label styleClass="logo-letter" text="D" />
+                            </children>
+                        </StackPane>
+                        <VBox alignment="CENTER_LEFT" spacing="0.0">
+                            <children>
+                                <Label styleClass="brand-title" text="DSSC" />
+                                <Label styleClass="brand-sub" text="Reserve" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <VBox spacing="15.0" styleClass="nav-list">
+                    <children>
+                        <HBox fx:id="navDashboard" alignment="CENTER_LEFT" spacing="18.0" styleClass="nav-item">
+                            <children>
+                                <Region styleClass="nav-icon" />
+                                <Label styleClass="nav-text" text="Dashboard" />
+                            </children>
+                        </HBox>
+                        <HBox fx:id="navClassrooms" alignment="CENTER_LEFT" spacing="18.0" styleClass="nav-item">
+                            <children>
+                                <Region styleClass="nav-icon" />
+                                <Label styleClass="nav-text" text="Classrooms" />
+                            </children>
+                        </HBox>
+                        <HBox fx:id="navEquipment" alignment="CENTER_LEFT" spacing="18.0" styleClass="nav-item">
+                            <children>
+                                <Region styleClass="nav-icon" />
+                                <Label styleClass="nav-text" text="Equipment" />
+                            </children>
+                        </HBox>
+                        <HBox fx:id="navMakeReservation" alignment="CENTER_LEFT" spacing="18.0" styleClass="nav-item">
+                            <children>
+                                <Region styleClass="nav-icon" />
+                                <Label styleClass="nav-text" text="Make Reservation" />
+                            </children>
+                        </HBox>
+                        <HBox fx:id="navMyReservations" alignment="CENTER_LEFT" spacing="18.0" styleClass="nav-item, active">
+                            <children>
+                                <Region styleClass="nav-icon" />
+                                <Label styleClass="nav-text" text="My Reservations" />
+                            </children>
+                        </HBox>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="40.0" />
+                    </VBox.margin>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Label fx:id="logoutLabel" styleClass="logout" text="Log out" />
+            </children>
+        </VBox>
+    </left>
+
+    <!-- ================= HEADER ================= -->
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="96.0" styleClass="header">
+            <children>
+                <Label styleClass="page-title" text="My Reservations" />
+                <Region HBox.hgrow="ALWAYS" />
+                <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="user-pill">
+                    <children>
+                        <StackPane styleClass="avatar">
+                            <children>
+                                <Label styleClass="avatar-letter" text="J" />
+                            </children>
+                        </StackPane>
+                        <Label fx:id="userLabel" styleClass="user-name" text="Juan D. · Student" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+    </top>
+
+    <!-- ================= CONTENT ================= -->
+    <center>
+        <VBox spacing="20.0" styleClass="content">
+            <children>
+
+                <!-- Filters -->
+                <HBox alignment="CENTER_LEFT" spacing="22.0">
+                    <children>
+                        <ComboBox fx:id="statusFilter" prefHeight="59.0" prefWidth="256.0" promptText="All Status" styleClass="filter-field">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="All Status" />
+                                    <String fx:value="Pending" />
+                                    <String fx:value="Approved" />
+                                    <String fx:value="Rejected" />
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+                        <DatePicker fx:id="dateFilter" prefHeight="59.0" prefWidth="287.0" promptText="Date: mm/dd/yyyy" styleClass="filter-field" />
+                        <TextField fx:id="searchField" prefHeight="59.0" prefWidth="452.0" promptText="Search reservation ID..." styleClass="filter-field, search-field" />
+                    </children>
+                </HBox>
+
+                <!-- Table card -->
+                <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                    <children>
+                        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="table-scroll" VBox.vgrow="ALWAYS">
+                            <content>
+                                <GridPane fx:id="reservationsGrid">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="11.7" />
+                                        <ColumnConstraints percentWidth="14.6" />
+                                        <ColumnConstraints percentWidth="20.9" />
+                                        <ColumnConstraints percentWidth="11.5" />
+                                        <ColumnConstraints percentWidth="8.4" />
+                                        <ColumnConstraints percentWidth="7.3" />
+                                        <ColumnConstraints percentWidth="11.5" />
+                                        <ColumnConstraints percentWidth="14.1" />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints minHeight="54.0" prefHeight="54.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="99.0" prefHeight="99.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="99.0" prefHeight="99.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="99.0" prefHeight="99.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="99.0" prefHeight="99.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="99.0" prefHeight="99.0" vgrow="NEVER" />
+                                        <RowConstraints minHeight="99.0" prefHeight="99.0" vgrow="NEVER" />
+                                    </rowConstraints>
+                                    <children>
+
+                                        <!-- ===== TABLE HEADER ===== -->
+                                        <Region styleClass="table-header-bg" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Reservation ID" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Classroom" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Equipment" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Date" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Start" GridPane.columnIndex="4" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="End" GridPane.columnIndex="5" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Status" GridPane.columnIndex="6" GridPane.rowIndex="0" />
+                                        <Label styleClass="th" text="Action" GridPane.columnIndex="7" GridPane.rowIndex="0" />
+
+                                        <!-- ===== ROW 1 : RSV-021 (Pending) ===== -->
+                                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="row-divider" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="1" GridPane.valignment="BOTTOM" />
+                                        <Label styleClass="cell-id" text="RSV-021" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                        <Label styleClass="cell-text" text="Room 204" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label styleClass="cell-text" text="Projector, Speaker" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                        <Label styleClass="cell-text" text="Nov 12, 2026" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                                        <Label styleClass="cell-text" text="8:00 AM" GridPane.columnIndex="4" GridPane.rowIndex="1" />
+                                        <Label styleClass="cell-text" text="10:00 AM" GridPane.columnIndex="5" GridPane.rowIndex="1" />
+                                        <Label styleClass="badge, pending" text="Pending" GridPane.columnIndex="6" GridPane.rowIndex="1">
+                                            <GridPane.margin><Insets left="12.0" /></GridPane.margin>
+                                        </Label>
+                                        <Button mnemonicParsing="false" styleClass="outline-btn, view-btn" text="View Details" GridPane.columnIndex="7" GridPane.rowIndex="1">
+                                            <GridPane.margin><Insets left="17.0" /></GridPane.margin>
+                                        </Button>
+
+                                        <!-- ===== ROW 2 : RSV-018 (Approved) ===== -->
+                                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="row-divider" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="2" GridPane.valignment="BOTTOM" />
+                                        <Label styleClass="cell-id" text="RSV-018" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                        <Label styleClass="cell-text" text="Room 110" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <Label styleClass="cell-text" text="Laptop" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                        <Label styleClass="cell-text" text="Nov 3, 2026" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                                        <Label styleClass="cell-text" text="1:00 PM" GridPane.columnIndex="4" GridPane.rowIndex="2" />
+                                        <Label styleClass="cell-text" text="3:00 PM" GridPane.columnIndex="5" GridPane.rowIndex="2" />
+                                        <Label styleClass="badge, approved" text="Approved" GridPane.columnIndex="6" GridPane.rowIndex="2">
+                                            <GridPane.margin><Insets left="12.0" /></GridPane.margin>
+                                        </Label>
+                                        <Button mnemonicParsing="false" styleClass="outline-btn, view-btn" text="View Details" GridPane.columnIndex="7" GridPane.rowIndex="2">
+                                            <GridPane.margin><Insets left="17.0" /></GridPane.margin>
+                                        </Button>
+
+                                        <!-- ===== ROW 3 : RSV-015 (Approved) ===== -->
+                                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="row-divider" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="3" GridPane.valignment="BOTTOM" />
+                                        <Label styleClass="cell-id" text="RSV-015" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                        <Label styleClass="cell-text" text="Computer Lab 1" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                        <Label styleClass="cell-text" text="TV Monitor" GridPane.columnIndex="2" GridPane.rowIndex="3" />
+                                        <Label styleClass="cell-text" text="Oct 28, 2026" GridPane.columnIndex="3" GridPane.rowIndex="3" />
+                                        <Label styleClass="cell-text" text="9:00 AM" GridPane.columnIndex="4" GridPane.rowIndex="3" />
+                                        <Label styleClass="cell-text" text="11:00 AM" GridPane.columnIndex="5" GridPane.rowIndex="3" />
+                                        <Label styleClass="badge, approved" text="Approved" GridPane.columnIndex="6" GridPane.rowIndex="3">
+                                            <GridPane.margin><Insets left="12.0" /></GridPane.margin>
+                                        </Label>
+                                        <Button mnemonicParsing="false" styleClass="outline-btn, view-btn" text="View Details" GridPane.columnIndex="7" GridPane.rowIndex="3">
+                                            <GridPane.margin><Insets left="17.0" /></GridPane.margin>
+                                        </Button>
+
+                                        <!-- ===== ROW 4 : RSV-011 (Rejected) ===== -->
+                                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="row-divider" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="4" GridPane.valignment="BOTTOM" />
+                                        <Label styleClass="cell-id" text="RSV-011" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                        <Label styleClass="cell-text" text="Room 305" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                        <Label styleClass="cell-text" text="Microphone" GridPane.columnIndex="2" GridPane.rowIndex="4" />
+                                        <Label styleClass="cell-text" text="Oct 20, 2026" GridPane.columnIndex="3" GridPane.rowIndex="4" />
+                                        <Label styleClass="cell-text" text="2:00 PM" GridPane.columnIndex="4" GridPane.rowIndex="4" />
+                                        <Label styleClass="cell-text" text="4:00 PM" GridPane.columnIndex="5" GridPane.rowIndex="4" />
+                                        <Label styleClass="badge, rejected" text="Rejected" GridPane.columnIndex="6" GridPane.rowIndex="4">
+                                            <GridPane.margin><Insets left="12.0" /></GridPane.margin>
+                                        </Label>
+                                        <Button mnemonicParsing="false" styleClass="outline-btn, view-btn" text="View Details" GridPane.columnIndex="7" GridPane.rowIndex="4">
+                                            <GridPane.margin><Insets left="17.0" /></GridPane.margin>
+                                        </Button>
+
+                                        <!-- ===== ROW 5 : RSV-009 (Approved) ===== -->
+                                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="row-divider" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="5" GridPane.valignment="BOTTOM" />
+                                        <Label styleClass="cell-id" text="RSV-009" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                        <Label styleClass="cell-text" text="AVR" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                        <Label styleClass="cell-text" text="Speaker, Microphone" GridPane.columnIndex="2" GridPane.rowIndex="5" />
+                                        <Label styleClass="cell-text" text="Oct 12, 2026" GridPane.columnIndex="3" GridPane.rowIndex="5" />
+                                        <Label styleClass="cell-text" text="10:00 AM" GridPane.columnIndex="4" GridPane.rowIndex="5" />
+                                        <Label styleClass="cell-text" text="12:00 PM" GridPane.columnIndex="5" GridPane.rowIndex="5" />
+                                        <Label styleClass="badge, approved" text="Approved" GridPane.columnIndex="6" GridPane.rowIndex="5">
+                                            <GridPane.margin><Insets left="12.0" /></GridPane.margin>
+                                        </Label>
+                                        <Button mnemonicParsing="false" styleClass="outline-btn, view-btn" text="View Details" GridPane.columnIndex="7" GridPane.rowIndex="5">
+                                            <GridPane.margin><Insets left="17.0" /></GridPane.margin>
+                                        </Button>
+
+                                        <!-- ===== ROW 6 : RSV-004 (Rejected) ===== -->
+                                        <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="row-divider" GridPane.columnIndex="0" GridPane.columnSpan="8" GridPane.rowIndex="6" GridPane.valignment="BOTTOM" />
+                                        <Label styleClass="cell-id" text="RSV-004" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                        <Label styleClass="cell-text" text="Room 118" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                        <Label styleClass="cell-text" text="Document Camera" GridPane.columnIndex="2" GridPane.rowIndex="6" />
+                                        <Label styleClass="cell-text" text="Oct 5, 2026" GridPane.columnIndex="3" GridPane.rowIndex="6" />
+                                        <Label styleClass="cell-text" text="3:00 PM" GridPane.columnIndex="4" GridPane.rowIndex="6" />
+                                        <Label styleClass="cell-text" text="5:00 PM" GridPane.columnIndex="5" GridPane.rowIndex="6" />
+                                        <Label styleClass="badge, rejected" text="Rejected" GridPane.columnIndex="6" GridPane.rowIndex="6">
+                                            <GridPane.margin><Insets left="12.0" /></GridPane.margin>
+                                        </Label>
+                                        <Button mnemonicParsing="false" styleClass="outline-btn, view-btn" text="View Details" GridPane.columnIndex="7" GridPane.rowIndex="6">
+                                            <GridPane.margin><Insets left="17.0" /></GridPane.margin>
+                                        </Button>
+                                    </children>
+                                </GridPane>
+                            </content>
+                        </ScrollPane>
+                    </children>
+                </VBox>
+
+                <Label fx:id="footerNote" styleClass="footer-note" text="Showing only your own reservation records." />
+            </children>
+        </VBox>
+    </center>
+</BorderPane>
