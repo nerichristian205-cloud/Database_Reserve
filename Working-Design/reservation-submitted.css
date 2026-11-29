@@ -1,0 +1,130 @@
+/* =========================================================
+   DSSC Reserve - Reservation Submitted popup
+   Modern light theme
+   ========================================================= */
+
+/* Dim background behind the popup */
+.overlay {
+    -fx-background-color: rgba(18, 43, 71, 0.55);
+    -fx-font-family: "Segoe UI", "DejaVu Sans", "System";
+}
+
+/* ---------------- DIALOG CARD ---------------- */
+.dialog-card {
+    -fx-background-color: white;
+    -fx-background-radius: 28;
+    -fx-padding: 46 33 30 33;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.30), 40, 0.1, 0, 12);
+}
+
+/* ---------------- SUCCESS ICON ---------------- */
+.check-halo {
+    -fx-background-color: #dcfce7;
+    -fx-background-radius: 60;
+    -fx-min-width: 108;
+    -fx-min-height: 108;
+    -fx-pref-width: 108;
+    -fx-pref-height: 108;
+    -fx-max-width: 108;
+    -fx-max-height: 108;
+}
+
+.check-circle {
+    -fx-background-color: #22c55e;
+    -fx-background-radius: 50;
+    -fx-min-width: 76;
+    -fx-min-height: 76;
+    -fx-pref-width: 76;
+    -fx-pref-height: 76;
+    -fx-max-width: 76;
+    -fx-max-height: 76;
+}
+
+.check-mark {
+    -fx-text-fill: white;
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+}
+
+/* ---------------- TEXT ---------------- */
+.dialog-title {
+    -fx-text-fill: #122b47;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+.dialog-message {
+    -fx-text-fill: #6b7f99;
+    -fx-font-size: 18px;
+}
+
+.status-label {
+    -fx-text-fill: #6b7f99;
+    -fx-font-size: 18px;
+}
+
+.dialog-note {
+    -fx-text-fill: #6b7f99;
+    -fx-font-size: 18px;
+}
+
+/* ---------------- STATUS BADGE ---------------- */
+.badge {
+    -fx-background-radius: 20;
+    -fx-padding: 8 28 8 28;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.badge.pending {
+    -fx-background-color: #fdeeba;
+    -fx-text-fill: #b45309;
+}
+
+.badge.approved {
+    -fx-background-color: #d9f5e3;
+    -fx-text-fill: #14833b;
+}
+
+.badge.rejected {
+    -fx-background-color: #fde2e2;
+    -fx-text-fill: #b42318;
+}
+
+/* ---------------- BUTTONS ---------------- */
+.primary-btn {
+    -fx-background-color: #1a73ff;
+    -fx-background-radius: 16;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.primary-btn:hover {
+    -fx-background-color: #0f62e6;
+}
+
+.primary-btn:pressed {
+    -fx-background-color: #0b52c4;
+}
+
+.outline-btn {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-color: #1a73ff;
+    -fx-border-width: 2;
+    -fx-border-radius: 16;
+    -fx-text-fill: #1a73ff;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.outline-btn:hover {
+    -fx-background-color: #eaf2ff;
+}
+
+.outline-btn:pressed {
+    -fx-background-color: #d8e8ff;
+}
