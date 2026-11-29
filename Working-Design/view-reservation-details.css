@@ -1,0 +1,110 @@
+/* ===================== OVERLAY (dim background) ===================== */
+.dlg-overlay {
+    -fx-background-color: rgba(9, 21, 40, 0.587);
+    -fx-font-family: "Segoe UI", "DejaVu Sans", "Arial";
+    -fx-font-size: 16px;
+}
+
+/* ===================== DIALOG CARD ===================== */
+.dlg-card {
+    -fx-background-color: white;
+    -fx-background-radius: 32;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 50, 0.0, 0, 18);
+}
+
+/* info icon */
+.dlg-icon-ring {
+    -fx-background-color: #DBE9FF;
+    -fx-background-radius: 38;
+}
+
+.dlg-icon-circle {
+    -fx-background-color: #0A69FF;
+    -fx-background-radius: 27;
+}
+
+.dlg-icon-text {
+    -fx-text-fill: white;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+/* X close icon */
+.dlg-icon-close {
+    -fx-background-color: transparent;
+    -fx-background-radius: 18;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+/* title / subtitle */
+.dlg-title {
+    -fx-text-fill: #112A46;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+.dlg-subtitle {
+    -fx-text-fill: #3E567A;
+    -fx-font-size: 16px;
+}
+
+/* details box */
+.dlg-details {
+    -fx-background-color: #F4F7FB;
+    -fx-background-radius: 22;
+}
+
+.dlg-key {
+    -fx-text-fill: #4A607E;
+    -fx-font-size: 16px;
+}
+
+.dlg-value {
+    -fx-text-fill: #112A46;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.dlg-divider {
+    -fx-background-color: #E0E7F0;
+}
+
+/* status badges */
+.dlg-badge-pending,
+.dlg-badge-approved,
+.dlg-badge-rejected {
+    -fx-background-radius: 18;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.dlg-badge-pending {
+    -fx-background-color: #FEF3C7;
+    -fx-text-fill: #B45309;
+}
+
+.dlg-badge-approved {
+    -fx-background-color: #D9F5E3;
+    -fx-text-fill: #1E8A3E;
+}
+
+.dlg-badge-rejected {
+    -fx-background-color: #FDE0E0;
+    -fx-text-fill: #C62828;
+}
+
+/* close button */
+.dlg-btn-close {
+    -fx-background-color: #0A69FF;
+    -fx-background-insets: 0;
+    -fx-background-radius: 14;
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
