@@ -1,0 +1,350 @@
+/* =========================================================
+   DSSC Reserve - My Reservations
+   ========================================================= */
+
+.root-pane {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f3f6fb;
+}
+
+/* ===================== SIDEBAR ===================== */
+
+.sidebar {
+    -fx-background-color: #112a46;
+    -fx-padding: 22 0 20 0;
+}
+
+.brand-box {
+    -fx-padding: 0 0 0 24;
+}
+
+.brand-logo {
+    -fx-background-color: #1677ff;
+    -fx-background-radius: 10;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-pref-width: 40;
+    -fx-pref-height: 40;
+}
+
+.brand-logo-text {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-title {
+    -fx-text-fill: white;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #a9b8cc;
+    -fx-font-size: 12px;
+}
+
+.nav-box {
+    -fx-padding: 36 8 0 12;
+}
+
+.nav-item {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: #b6c3d6;
+    -fx-font-size: 14px;
+    -fx-padding: 11 14 11 14;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3;
+}
+
+.nav-item:hover {
+    -fx-background-color: #183a5f;
+    -fx-text-fill: white;
+}
+
+.nav-item-active,
+.nav-item-active:hover {
+    -fx-background-color: #183a66;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: #1677ff;
+    -fx-border-width: 0 0 0 3;
+    -fx-background-radius: 0 8 8 0;
+    -fx-border-radius: 0;
+}
+
+.nav-icon {
+    -fx-background-color: #a9b8cc;
+    -fx-background-radius: 4;
+    -fx-min-width: 16;
+    -fx-min-height: 16;
+    -fx-pref-width: 16;
+    -fx-pref-height: 16;
+    -fx-max-width: 16;
+    -fx-max-height: 16;
+}
+
+.nav-icon-active {
+    -fx-background-color: #1677ff;
+}
+
+.logout-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #b6c3d6;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 8 24;
+    -fx-cursor: hand;
+}
+
+.logout-button:hover {
+    -fx-text-fill: white;
+}
+
+/* ===================== MAIN AREA ===================== */
+
+.main-area {
+    -fx-background-color: #f3f6fb;
+}
+
+.top-bar {
+    -fx-background-color: white;
+    -fx-padding: 0 20 0 30;
+}
+
+.page-title {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.user-chip {
+    -fx-background-color: #f3f6fb;
+    -fx-background-radius: 20;
+    -fx-padding: 6 22 6 6;
+}
+
+.avatar {
+    -fx-background-color: #153a6b;
+    -fx-background-radius: 15;
+    -fx-min-width: 30;
+    -fx-min-height: 30;
+    -fx-pref-width: 30;
+    -fx-pref-height: 30;
+}
+
+.avatar-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.user-name {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.content-box {
+    -fx-padding: 20 30 20 30;
+}
+
+/* ===================== FILTERS ===================== */
+
+.filter-field,
+.filter-field .text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #c9d6e8;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.5;
+    -fx-font-size: 13px;
+    -fx-text-fill: #112a46;
+    -fx-prompt-text-fill: #8a9ab0;
+    -fx-padding: 0 8 0 8;
+}
+
+.text-field.filter-field {
+    -fx-padding: 0 14 0 14;
+}
+
+.filter-field:focused,
+.filter-field .text-field:focused {
+    -fx-border-color: #1677ff;
+}
+
+.filter-field .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.filter-field .arrow {
+    -fx-background-color: #8a9ab0;
+}
+
+.filter-field .list-cell {
+    -fx-text-fill: #112a46;
+}
+
+/* ===================== TABLE CARD ===================== */
+
+.table-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-padding: 16 16 8 16;
+    -fx-effect: dropshadow(gaussian, rgba(17, 42, 70, 0.08), 14, 0.1, 0, 3);
+}
+
+.table-header {
+    -fx-background-color: #f3f6fb;
+    -fx-background-radius: 8;
+    -fx-padding: 0 0 0 16;
+}
+
+.header-label {
+    -fx-text-fill: #5b7a9f;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.table-row {
+    -fx-padding: 0 0 0 16;
+    -fx-border-color: transparent transparent #dfe5ee transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.table-row-last {
+    -fx-border-color: transparent transparent #dfe5ee transparent;
+}
+
+.table-row:hover {
+    -fx-background-color: #f9fbfe;
+}
+
+.cell {
+    -fx-text-fill: #1f3149;
+    -fx-font-size: 13px;
+}
+
+.cell-id {
+    -fx-text-fill: #112a46;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+/* ===================== STATUS BADGES ===================== */
+
+.badge {
+    -fx-background-radius: 14;
+    -fx-padding: 5 14 5 14;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.badge-pending {
+    -fx-background-color: #fdf0c4;
+    -fx-text-fill: #b45309;
+}
+
+.badge-approved {
+    -fx-background-color: #d9f5e3;
+    -fx-text-fill: #15803d;
+}
+
+.badge-rejected {
+    -fx-background-color: #fde2e2;
+    -fx-text-fill: #c2261e;
+}
+
+/* ===================== CANCEL BUTTON ===================== */
+
+.cancel-button {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #e5383b;
+    -fx-border-radius: 6;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #e5383b;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 0 8 0;
+    -fx-cursor: hand;
+}
+
+.cancel-button:hover {
+    -fx-background-color: #e5383b;
+    -fx-text-fill: white;
+}
+
+.cancel-button:pressed {
+    -fx-background-color: #c2261e;
+    -fx-border-color: #c2261e;
+    -fx-text-fill: white;
+}
+
+/* ===================== FOOTNOTE ===================== */
+
+.footnote {
+    -fx-text-fill: #6b829f;
+    -fx-font-size: 13px;
+    -fx-padding: 2 0 0 0;
+}
+
+/* ===================== MODERN SCROLLBAR ===================== */
+
+.modern-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.modern-scroll > .viewport {
+    -fx-background-color: #f3f6fb;
+}
+
+.modern-scroll > .corner {
+    -fx-background-color: transparent;
+}
+
+.modern-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12;
+    -fx-padding: 4 3 4 3;
+}
+
+.modern-scroll .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 10;
+}
+
+.modern-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #b4c3d9;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+}
+
+.modern-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #8ea3c0;
+}
+
+.modern-scroll .scroll-bar:vertical .thumb:pressed {
+    -fx-background-color: #1677ff;
+}
+
+.modern-scroll .scroll-bar .increment-button,
+.modern-scroll .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-height: 0;
+    -fx-min-height: 0;
+    -fx-max-height: 0;
+}
+
+.modern-scroll .scroll-bar .increment-arrow,
+.modern-scroll .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}

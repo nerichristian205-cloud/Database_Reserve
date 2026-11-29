@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="720.0" prefWidth="1280.0" styleClass="root-pane" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+   <!-- ===================== SIDEBAR ===================== -->
+   <left>
+      <VBox prefWidth="220.0" styleClass="sidebar">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="brand-box">
+               <children>
+                  <StackPane styleClass="brand-logo">
+                     <children>
+                        <Label styleClass="brand-logo-text" text="D" />
+                     </children>
+                  </StackPane>
+                  <VBox alignment="CENTER_LEFT" spacing="0.0">
+                     <children>
+                        <Label styleClass="brand-title" text="DSSC" />
+                        <Label styleClass="brand-subtitle" text="Reserve" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <VBox spacing="6.0" styleClass="nav-box">
+               <children>
+                  <Button alignment="CENTER_LEFT" graphicTextGap="12.0" maxWidth="1.7976931348623157E308" styleClass="nav-item" text="Dashboard">
+                     <graphic>
+                        <Region styleClass="nav-icon" />
+                     </graphic>
+                  </Button>
+                  <Button alignment="CENTER_LEFT" graphicTextGap="12.0" maxWidth="1.7976931348623157E308" styleClass="nav-item" text="Classrooms">
+                     <graphic>
+                        <Region styleClass="nav-icon" />
+                     </graphic>
+                  </Button>
+                  <Button alignment="CENTER_LEFT" graphicTextGap="12.0" maxWidth="1.7976931348623157E308" styleClass="nav-item" text="Equipment">
+                     <graphic>
+                        <Region styleClass="nav-icon" />
+                     </graphic>
+                  </Button>
+                  <Button alignment="CENTER_LEFT" graphicTextGap="12.0" maxWidth="1.7976931348623157E308" styleClass="nav-item" text="Make Reservation">
+                     <graphic>
+                        <Region styleClass="nav-icon" />
+                     </graphic>
+                  </Button>
+                  <Button alignment="CENTER_LEFT" graphicTextGap="12.0" maxWidth="1.7976931348623157E308" styleClass="nav-item, nav-item-active" text="My Reservations">
+                     <graphic>
+                        <Region styleClass="nav-icon, nav-icon-active" />
+                     </graphic>
+                  </Button>
+               </children>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS" />
+
+            <Button alignment="CENTER_LEFT" maxWidth="1.7976931348623157E308" styleClass="logout-button" text="Log out" />
+         </children>
+      </VBox>
+   </left>
+
+   <!-- ===================== MAIN AREA ===================== -->
+   <center>
+      <BorderPane styleClass="main-area">
+
+         <!-- Top bar -->
+         <top>
+            <HBox alignment="CENTER_LEFT" prefHeight="64.0" styleClass="top-bar">
+               <children>
+                  <Label styleClass="page-title" text="My Reservations" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="user-chip">
+                     <children>
+                        <StackPane styleClass="avatar">
+                           <children>
+                              <Label styleClass="avatar-text" text="J" />
+                           </children>
+                        </StackPane>
+                        <Label styleClass="user-name" text="Juan D. · Student" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+         </top>
+
+         <!-- Content -->
+         <center>
+            <VBox spacing="14.0" styleClass="content-box">
+               <children>
+
+                  <!-- Filters -->
+                  <HBox alignment="CENTER_LEFT" spacing="14.0">
+                     <children>
+                        <ComboBox prefHeight="40.0" prefWidth="172.0" promptText="All Status" styleClass="filter-field" value="All Status">
+                           <items>
+                              <FXCollections fx:factory="observableArrayList">
+                                 <String fx:value="All Status" />
+                                 <String fx:value="Pending" />
+                                 <String fx:value="Approved" />
+                                 <String fx:value="Rejected" />
+                              </FXCollections>
+                           </items>
+                        </ComboBox>
+                        <DatePicker prefHeight="40.0" prefWidth="192.0" promptText="Date: mm/dd/yyyy" styleClass="filter-field" />
+                        <TextField prefHeight="40.0" prefWidth="300.0" promptText="Search reservation ID..." styleClass="filter-field" />
+                     </children>
+                  </HBox>
+
+                  <!-- Table card -->
+                  <VBox styleClass="table-card">
+                     <children>
+
+                        <!-- Header -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="36.0" styleClass="table-header">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="header-label" text="Reservation ID" />
+                              <Label prefWidth="130.0" styleClass="header-label" text="Classroom" />
+                              <Label prefWidth="190.0" styleClass="header-label" text="Equipment" />
+                              <Label prefWidth="110.0" styleClass="header-label" text="Date" />
+                              <Label prefWidth="80.0" styleClass="header-label" text="Start" />
+                              <Label prefWidth="75.0" styleClass="header-label" text="End" />
+                              <Label prefWidth="115.0" styleClass="header-label" text="Status" />
+                              <Label prefWidth="110.0" styleClass="header-label" text="Action" />
+                           </children>
+                        </HBox>
+
+                        <!-- Row: RSV-021 -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="66.0" styleClass="table-row">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="cell-id" text="RSV-021" />
+                              <Label prefWidth="130.0" styleClass="cell" text="Room 204" />
+                              <Label prefWidth="190.0" styleClass="cell" text="Projector, Speaker" />
+                              <Label prefWidth="110.0" styleClass="cell" text="Nov 12, 2026" />
+                              <Label prefWidth="80.0" styleClass="cell" text="8:00 AM" />
+                              <Label prefWidth="75.0" styleClass="cell" text="10:00 AM" />
+                              <HBox alignment="CENTER_LEFT" prefWidth="115.0">
+                                 <children>
+                                    <Label styleClass="badge, badge-pending" text="Pending" />
+                                 </children>
+                              </HBox>
+                              <Button prefWidth="110.0" styleClass="cancel-button" text="Cancel" />
+                           </children>
+                        </HBox>
+
+                        <!-- Row: RSV-018 -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="66.0" styleClass="table-row">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="cell-id" text="RSV-018" />
+                              <Label prefWidth="130.0" styleClass="cell" text="Room 110" />
+                              <Label prefWidth="190.0" styleClass="cell" text="Laptop" />
+                              <Label prefWidth="110.0" styleClass="cell" text="Nov 3, 2026" />
+                              <Label prefWidth="80.0" styleClass="cell" text="1:00 PM" />
+                              <Label prefWidth="75.0" styleClass="cell" text="3:00 PM" />
+                              <HBox alignment="CENTER_LEFT" prefWidth="115.0">
+                                 <children>
+                                    <Label styleClass="badge, badge-approved" text="Approved" />
+                                 </children>
+                              </HBox>
+                              <Button prefWidth="110.0" styleClass="cancel-button" text="Cancel" />
+                           </children>
+                        </HBox>
+
+                        <!-- Row: RSV-015 -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="66.0" styleClass="table-row">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="cell-id" text="RSV-015" />
+                              <Label prefWidth="130.0" styleClass="cell" text="Computer Lab 1" />
+                              <Label prefWidth="190.0" styleClass="cell" text="TV Monitor" />
+                              <Label prefWidth="110.0" styleClass="cell" text="Oct 28, 2026" />
+                              <Label prefWidth="80.0" styleClass="cell" text="9:00 AM" />
+                              <Label prefWidth="75.0" styleClass="cell" text="11:00 AM" />
+                              <HBox alignment="CENTER_LEFT" prefWidth="115.0">
+                                 <children>
+                                    <Label styleClass="badge, badge-approved" text="Approved" />
+                                 </children>
+                              </HBox>
+                              <Button prefWidth="110.0" styleClass="cancel-button" text="Cancel" />
+                           </children>
+                        </HBox>
+
+                        <!-- Row: RSV-011 -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="66.0" styleClass="table-row">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="cell-id" text="RSV-011" />
+                              <Label prefWidth="130.0" styleClass="cell" text="Room 305" />
+                              <Label prefWidth="190.0" styleClass="cell" text="Microphone" />
+                              <Label prefWidth="110.0" styleClass="cell" text="Oct 20, 2026" />
+                              <Label prefWidth="80.0" styleClass="cell" text="2:00 PM" />
+                              <Label prefWidth="75.0" styleClass="cell" text="4:00 PM" />
+                              <HBox alignment="CENTER_LEFT" prefWidth="115.0">
+                                 <children>
+                                    <Label styleClass="badge, badge-rejected" text="Rejected" />
+                                 </children>
+                              </HBox>
+                              <Button prefWidth="110.0" styleClass="cancel-button" text="Cancel" />
+                           </children>
+                        </HBox>
+
+                        <!-- Row: RSV-009 -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="66.0" styleClass="table-row">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="cell-id" text="RSV-009" />
+                              <Label prefWidth="130.0" styleClass="cell" text="AVR" />
+                              <Label prefWidth="190.0" styleClass="cell" text="Speaker, Microphone" />
+                              <Label prefWidth="110.0" styleClass="cell" text="Oct 12, 2026" />
+                              <Label prefWidth="80.0" styleClass="cell" text="10:00 AM" />
+                              <Label prefWidth="75.0" styleClass="cell" text="12:00 PM" />
+                              <HBox alignment="CENTER_LEFT" prefWidth="115.0">
+                                 <children>
+                                    <Label styleClass="badge, badge-approved" text="Approved" />
+                                 </children>
+                              </HBox>
+                              <Button prefWidth="110.0" styleClass="cancel-button" text="Cancel" />
+                           </children>
+                        </HBox>
+
+                        <!-- Row: RSV-004 -->
+                        <HBox alignment="CENTER_LEFT" prefHeight="66.0" styleClass="table-row, table-row-last">
+                           <children>
+                              <Label prefWidth="112.0" styleClass="cell-id" text="RSV-004" />
+                              <Label prefWidth="130.0" styleClass="cell" text="Room 118" />
+                              <Label prefWidth="190.0" styleClass="cell" text="Document Camera" />
+                              <Label prefWidth="110.0" styleClass="cell" text="Oct 5, 2026" />
+                              <Label prefWidth="80.0" styleClass="cell" text="3:00 PM" />
+                              <Label prefWidth="75.0" styleClass="cell" text="5:00 PM" />
+                              <HBox alignment="CENTER_LEFT" prefWidth="115.0">
+                                 <children>
+                                    <Label styleClass="badge, badge-rejected" text="Rejected" />
+                                 </children>
+                              </HBox>
+                              <Button prefWidth="110.0" styleClass="cancel-button" text="Cancel" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <Label styleClass="footnote" text="Showing only your own reservation records." />
+               </children>
+            </VBox>
+         </center>
+      </BorderPane>
+   </center>
+</BorderPane>
